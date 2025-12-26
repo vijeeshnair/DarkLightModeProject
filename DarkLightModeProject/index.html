@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark/Light Mode Toggle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌓</text></svg>">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <h1>Dark/Light Mode Toggle</h1>
+            <p>A responsive theme switcher with localStorage persistence</p>
+            
+            <div class="theme-toggle-container">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <span class="toggle-text">Dark Mode</span>
+                </button>
+                <div class="theme-status">
+                    Current theme: <span id="current-theme">Light</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="content-section">
+                <h2>About This Project</h2>
+                <p>This is a demonstration of a dark/light mode toggle using pure HTML, CSS, and JavaScript. The theme preference is saved in localStorage and persists across page reloads.</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-palette"></i>
+                        <h3>Dynamic Theme Switching</h3>
+                        <p>Switch between dark and light themes with a single click</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-save"></i>
+                        <h3>LocalStorage Persistence</h3>
+                        <p>Your theme preference is saved and restored on reload</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Fully Responsive</h3>
+                        <p>Works perfectly on all screen sizes</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-transition"></i>
+                        <h3>Smooth Transitions</h3>
+                        <p>Enjoy smooth color transitions when switching themes</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>How It Works</h2>
+                <div class="code-example">
+                    <h3>Theme Detection Logic</h3>
+                    <pre><code>// Check localStorage for saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    document.body.classList.add(savedTheme);
+    updateThemeIcon(savedTheme);
+}</code></pre>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Try These:</h3>
+                    <ul>
+                        <li>Click the toggle button to switch themes</li>
+                        <li>Refresh the page - your theme will be remembered</li>
+                        <li>Resize the browser to see responsive design</li>
+                        <li>Check localStorage in DevTools (F12 → Application tab)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section demo-section">
+                <h2>Theme Preview</h2>
+                <div class="preview-cards">
+                    <div class="preview-card card-light">
+                        <h3>Light Mode Elements</h3>
+                        <p>These elements adapt to the current theme</p>
+                        <button class="demo-btn">Sample Button</button>
+                        <input type="text" class="demo-input" placeholder="Input field">
+                        <div class="demo-alert">This is a notification message</div>
+                    </div>
+                    <div class="preview-card card-dark">
+                        <h3>Dark Mode Elements</h3>
+                        <p>These elements adapt to the current theme</p>
+                        <button class="demo-btn">Sample Button</button>
+                        <input type="text" class="demo-input" placeholder="Input field">
+                        <div class="demo-alert">This is a notification message</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Created with pure HTML, CSS & JavaScript</p>
+            <p class="footer-info">Theme: <span id="footer-theme">Light Mode</span> | 
+                Last switched: <span id="last-switched">Never</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
